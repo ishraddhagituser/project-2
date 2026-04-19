@@ -2,7 +2,6 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-import pickle
 import numpy as np
 from datetime import datetime
 import urllib.parse
@@ -13,10 +12,11 @@ import re
 # ==========================================
 st.set_page_config(page_title="AI Price Comparator", page_icon="🔍", layout="wide")
 
+# Removed the hardcoded white background from .stMetric
 st.markdown("""
     <style>
-    .main { background-color: #f8f9fa; }
-    .stMetric { background-color: #ffffff; padding: 15px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    /* Let Streamlit handle the background based on light/dark mode */
+    .stMetric { padding: 10px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.1); }
     .buy-btn { text-align: center; }
     </style>
     """, unsafe_allow_html=True)
@@ -131,7 +131,7 @@ col1, col2 = st.columns([2, 1])
 with col1:
     st.subheader("📈 Historical Price Trend")
     fig = px.line(filtered_df, x=DT_COL, y=PR_COL, color=PL_COL,
-                  markers=True, template="plotly_white",
+                  markers=True, template="plotly_dark" if st.get_option("theme.base") == "dark" else "plotly_white",
                   color_discrete_map={"Amazon": "#FF9900", "Myntra": "#ff3f6c", "Zepto": "#512da8",
                                       "Flipkart": "#2874f0"})
     st.plotly_chart(fig, use_container_width=True)
