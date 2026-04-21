@@ -128,6 +128,9 @@ if filtered_df.empty:
 # Layout
 col1, col2 = st.columns([2, 1])
 
+# Calculate latest prices first so col2 can use it for recommendations
+latest_prices = filtered_df.groupby(PL_COL).tail(1).copy()
+
 with col1:
     st.subheader("📈 Historical Price Trend")
     fig = px.line(filtered_df, x=DT_COL, y=PR_COL, color=PL_COL,
@@ -135,19 +138,6 @@ with col1:
                   color_discrete_map={"Amazon": "#FF9900", "Myntra": "#ff3f6c", "Zepto": "#512da8",
                                       "Flipkart": "#2874f0"})
     st.plotly_chart(fig, use_container_width=True)
-
-    st.subheader("📊 Live Comparison Table")
-    latest_prices = filtered_df.groupby(PL_COL).tail(1).copy()
-    latest_prices['Link'] = latest_prices[PL_COL].apply(lambda p: get_store_link(p, selected_product))
-
-    st.dataframe(
-        latest_prices[[PL_COL, PR_COL, 'Link']],
-        column_config={
-            PR_COL: st.column_config.NumberColumn("Latest Price", format="₹%.2f"),
-            "Link": st.column_config.LinkColumn("Shop Link", display_text="Visit Store 🛒")
-        },
-        hide_index=True, use_container_width=True
-    )
 
 with col2:
     st.subheader("🤖 AI Smart Recommendation")
